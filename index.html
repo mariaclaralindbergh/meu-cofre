@@ -446,13 +446,12 @@
       border-radius: 14px;
       background: #fff;
       color: #526b86;
-      transition: transform .13s ease, background .13s ease, border-color .13s ease;
+      transition: background .13s ease, border-color .13s ease;
     }
 
     .deposit-tile:hover {
-      transform: translateY(-2px);
       border-color: #9fc2e2;
-      box-shadow: 0 6px 14px rgba(77, 127, 174, .1);
+      background: #f5f9fd;
     }
 
     .deposit-tile .amount {
@@ -819,9 +818,14 @@
               }))
           : [];
 
+        const schedule = Array.isArray(raw && raw.schedule)
+          ? raw.schedule.filter(isPositiveInteger)
+          : [];
+
         return {
           goal: isPositiveInteger(goal) ? goal : DEFAULT_GOAL,
-          transactions
+          transactions,
+          schedule
         };
       }
 
@@ -951,55 +955,76 @@
 
       function buildSchedule() {
         const savedChallenge = challengeTransactions();
-        const challengeCount = savedChallenge.length;
-        const savedTotal = totalSaved();
-        const remaining = Math.max(0, state.goal - savedTotal);
-
+        const customTotal = customTransactions().reduce(
+          (sum, item) => sum + item.amount,
+          0
+        );
+        const budget = Math.max(0, state.goal - customTotal);
+        const markedTotal = savedChallenge.reduce(
+          (sum, item) => sum + item.amount,
+          0
+        );
+        const remaining = Math.max(0, budget - markedTotal);
         const targetCount = Math.max(1, integerSquareRoot(state.goal * 2));
-        const feasibleCount = challengeCount + remaining;
         const count = Math.max(
-          challengeCount,
-          Math.min(targetCount, feasibleCount)
+          savedChallenge.length + (remaining > 0 ? 1 : 0),
+          Math.min(targetCount, savedChallenge.length + remaining)
         );
 
-        const slots = Array(count).fill(null);
-        savedChallenge.forEach((transaction, index) => {
-          transaction.slot = index;
-          slots[index] = transaction;
+        const transactionsBySlot = Array(count).fill(null);
+
+        savedChallenge.forEach(transaction => {
+          let slot = Number.isInteger(transaction.slot) ? transaction.slot : -1;
+
+          if (
+            slot < 0 ||
+            slot >= count ||
+            transactionsBySlot[slot] !== null
+          ) {
+            slot = transactionsBySlot.findIndex(item => item === null);
+          }
+
+          if (slot >= 0 && slot < count) {
+            transaction.slot = slot;
+            transactionsBySlot[slot] = transaction;
+          }
         });
 
-        const openSlots = count - challengeCount;
-        const availableForChallenge = Math.max(
-          0,
-          state.goal - customTransactions().reduce((sum, item) => sum + item.amount, 0) -
-            savedChallenge.reduce((sum, item) => sum + item.amount, 0)
+        const savedSchedule = Array.isArray(state.schedule)
+          ? state.schedule
+          : [];
+        const scheduleMatchesTransactions = transactionsBySlot.every(
+          (transaction, index) =>
+            !transaction || savedSchedule[index] === transaction.amount
         );
+        const scheduleIsValid =
+          savedSchedule.length === count &&
+          savedSchedule.every(isPositiveInteger) &&
+          savedSchedule.reduce((sum, amount) => sum + amount, 0) === budget &&
+          scheduleMatchesTransactions;
 
-        const values = distributeIntegers(
-          availableForChallenge,
-          openSlots,
-          savedChallenge.map(transaction => transaction.amount)
-        );
-        let valueIndex = 0;
+        if (!scheduleIsValid) {
+          const openSlots = count - savedChallenge.length;
+          const openValues = distributeIntegers(
+            remaining,
+            openSlots,
+            savedChallenge.map(transaction => transaction.amount)
+          );
+          let valueIndex = 0;
 
-        for (let index = 0; index < slots.length; index += 1) {
-          if (slots[index] === null) {
-            slots[index] = {
-              slot: index,
-              amount: values[valueIndex] || 1,
-              transaction: null
-            };
+          state.schedule = transactionsBySlot.map((transaction, index) => {
+            if (transaction) return transaction.amount;
+            const value = openValues[valueIndex] || 1;
             valueIndex += 1;
-          } else {
-            slots[index] = {
-              slot: index,
-              amount: slots[index].amount,
-              transaction: slots[index]
-            };
-          }
+            return value;
+          });
         }
 
-        return slots;
+        return state.schedule.map((amount, slot) => ({
+          slot,
+          amount,
+          transaction: transactionsBySlot[slot]
+        }));
       }
 
       function showToast(message) {
@@ -1163,11 +1188,7 @@
         }
 
         state.goal = newGoal;
-
-        const marked = challengeTransactions();
-        marked.forEach((item, index) => {
-          item.slot = index;
-        });
+        state.schedule = [];
 
         saveState();
         render();
@@ -1189,6 +1210,7 @@
           return;
         }
 
+        state.schedule = [];
         addTransaction("custom", amount);
         elements.customAmount.value = "";
         saveState();

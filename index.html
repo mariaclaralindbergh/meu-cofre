@@ -875,28 +875,78 @@
         return Math.floor(Math.sqrt(value));
       }
 
-      function distributeIntegers(total, count) {
-        if (count <= 0) return [];
-        if (total < count) return [];
+      function distributeIntegers(total, count, excludedValues = []) {
+        if (count <= 0 || total < count) return [];
 
-        const weightsTotal = count * (count + 1) / 2;
-        const extra = total - count;
-        const result = [];
-        let allocated = 0;
+        const excluded = new Set(excludedValues);
+        const smallestAvailable = [];
+        let candidate = 1;
 
-        for (let index = 1; index <= count; index += 1) {
-          const share = Math.floor(extra * index / weightsTotal);
-          result.push(1 + share);
-          allocated += share;
+        while (smallestAvailable.length < count && candidate <= total) {
+          if (!excluded.has(candidate)) smallestAvailable.push(candidate);
+          candidate += 1;
         }
 
-        let remainder = extra - allocated;
-        for (let index = count - 1; remainder > 0 && index >= 0; index -= 1) {
-          result[index] += 1;
-          remainder -= 1;
+        if (smallestAvailable.length < count) return [];
+
+        const minimumUniqueTotal = smallestAvailable.reduce((sum, value) => sum + value, 0);
+
+        if (total >= minimumUniqueTotal) {
+          const values = [...smallestAvailable];
+          const extra = total - minimumUniqueTotal;
+
+          if (extra === 0) return values;
+
+          for (let index = values.length - 1; index >= 0; index -= 1) {
+            const adjusted = values[index] + extra;
+            const collidesWithAnotherValue = values.some(
+              (value, otherIndex) => otherIndex !== index && value === adjusted
+            );
+
+            if (!excluded.has(adjusted) && !collidesWithAnotherValue) {
+              values[index] = adjusted;
+              return values.sort((a, b) => a - b);
+            }
+          }
+
+          values[values.length - 1] += extra;
+          return values.sort((a, b) => a - b);
         }
 
-        return result;
+        const distinctValues = [];
+        candidate = 1;
+
+        while (distinctValues.length < count - 1 && candidate <= total) {
+          if (!excluded.has(candidate)) distinctValues.push(candidate);
+          candidate += 1;
+        }
+
+        const partialTotal = distinctValues.reduce((sum, value) => sum + value, 0);
+        const repeatedValue = total - partialTotal;
+
+        if (repeatedValue > 0 && !excluded.has(repeatedValue)) {
+          return [...distinctValues, repeatedValue].sort((a, b) => a - b);
+        }
+
+        const fallback = [...smallestAvailable];
+        let difference = total - minimumUniqueTotal;
+
+        for (let index = fallback.length - 1; difference < 0 && index >= 0; index -= 1) {
+          while (difference < 0 && fallback[index] > 1) {
+            fallback[index] -= 1;
+            difference += 1;
+          }
+        }
+
+        for (let index = fallback.length - 1; difference > 0; index = (index - 1 + fallback.length) % fallback.length) {
+          const adjusted = fallback[index] + 1;
+          if (!excluded.has(adjusted)) {
+            fallback[index] = adjusted;
+            difference -= 1;
+          }
+        }
+
+        return fallback.sort((a, b) => a - b);
       }
 
       function buildSchedule() {
@@ -925,7 +975,11 @@
             savedChallenge.reduce((sum, item) => sum + item.amount, 0)
         );
 
-        const values = distributeIntegers(availableForChallenge, openSlots);
+        const values = distributeIntegers(
+          availableForChallenge,
+          openSlots,
+          savedChallenge.map(transaction => transaction.amount)
+        );
         let valueIndex = 0;
 
         for (let index = 0; index < slots.length; index += 1) {

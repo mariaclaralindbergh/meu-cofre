@@ -9,7 +9,7 @@
     :root {
       color-scheme: light;
       --bg: #f2f7fc;
-      --surface: #ffffff;
+      --surface: #fff;
       --surface-soft: #f6f9fd;
       --text: #293b55;
       --muted: #7f8fa4;
@@ -18,16 +18,19 @@
       --blue-dark: #4d7fae;
       --red: #c84d66;
       --red-dark: #b83e58;
-      --amber-soft: #fff0f2;
       --shadow: 0 12px 34px rgba(69, 103, 142, .07);
       --radius: 22px;
     }
 
     * { box-sizing: border-box; }
 
+    html { min-width: 0; }
+
     body {
       margin: 0;
+      min-width: 0;
       min-height: 100vh;
+      overflow-x: hidden;
       background:
         radial-gradient(ellipse at 8% 4%, rgba(201, 224, 247, .42), transparent 28rem),
         var(--bg);
@@ -42,7 +45,7 @@
     .page {
       width: min(1120px, calc(100% - 36px));
       margin: 0 auto;
-      padding: 34px 0 24px;
+      padding: 30px 0 24px;
     }
 
     .topbar {
@@ -50,7 +53,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 29px;
     }
 
     .brand {
@@ -61,8 +64,8 @@
     }
 
     .brand-mark {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: grid;
       place-items: center;
       border-radius: 50%;
@@ -82,44 +85,10 @@
     }
 
     .brand-caption {
+      margin-top: 2px;
       color: #8192a7;
       font-size: 12px;
-      margin-top: 2px;
     }
-
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .button {
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 10px 13px;
-      background: rgba(255, 255, 255, .88);
-      color: #405873;
-      font-size: 13px;
-      font-weight: 650;
-      transition: transform .15s ease, border-color .15s ease, background .15s ease;
-    }
-
-    .button:hover { border-color: #a9c8e5; transform: translateY(-1px); }
-    .button:focus-visible, input:focus-visible, .deposit-tile:focus-visible {
-      outline: 3px solid rgba(200, 77, 102, .2);
-      outline-offset: 2px;
-    }
-
-    .button.primary {
-      background: var(--red);
-      border-color: var(--red);
-      color: white;
-    }
-
-    .button.primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
-    .button.danger { color: var(--red-dark); }
-    .button.small { padding: 7px 10px; font-size: 12px; }
 
     .intro { margin: 0 0 19px; }
 
@@ -141,15 +110,16 @@
     }
 
     .intro-copy {
+      max-width: 760px;
       margin: 10px 0 0;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     .hero-card {
       display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(220px, .8fr);
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, .8fr);
       gap: 24px;
       padding: clamp(22px, 4vw, 36px);
       border: 1px solid #d7e5f2;
@@ -236,7 +206,7 @@
       padding: 14px 15px;
       border: 1px solid rgba(196, 215, 234, .9);
       border-radius: 16px;
-      background: rgba(255, 255, 255, .78);
+      background: rgba(255, 255, 255, .84);
     }
 
     .hero-stat-label {
@@ -260,12 +230,13 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      margin-top: 7px;
+      margin-top: 8px;
     }
 
     .goal-input {
       width: 100%;
       min-width: 0;
+      min-height: 38px;
       padding: 7px 9px;
       border: 1px solid var(--line);
       border-radius: 9px;
@@ -276,7 +247,8 @@
 
     .goal-save {
       flex: 0 0 auto;
-      padding: 7px 9px;
+      min-height: 38px;
+      padding: 7px 11px;
       border: 1px solid var(--red);
       border-radius: 9px;
       background: var(--red);
@@ -288,19 +260,21 @@
     .goal-save:hover { background: var(--red-dark); }
 
     .hero-stat-note {
-      margin-top: 4px;
+      margin-top: 5px;
       color: #8796a8;
       font-size: 10px;
+      line-height: 1.4;
     }
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 13px;
       margin: 17px 0 24px;
     }
 
     .summary-card {
+      min-width: 0;
       padding: 17px 18px;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -327,6 +301,7 @@
       margin-top: 3px;
       color: #8b9aad;
       font-size: 11px;
+      line-height: 1.4;
     }
 
     .content-card {
@@ -359,21 +334,6 @@
       line-height: 1.5;
     }
 
-    .example-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 99px;
-      background: #fff0f2;
-      color: var(--red-dark);
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .example-badge[hidden] { display: none; }
-
     .custom-form {
       display: flex;
       flex-wrap: wrap;
@@ -390,6 +350,7 @@
       display: grid;
       gap: 6px;
       flex: 1 1 180px;
+      min-width: 0;
     }
 
     .custom-field label {
@@ -415,6 +376,35 @@
       line-height: 1.4;
     }
 
+    .button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 13px;
+      background: #fff;
+      color: #405873;
+      font-size: 13px;
+      font-weight: 650;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .button:hover { border-color: #a9c8e5; transform: translateY(-1px); }
+
+    .button.primary {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .button.primary:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+    .button:focus-visible,
+    input:focus-visible,
+    .deposit-tile:focus-visible {
+      outline: 3px solid rgba(200, 77, 102, .2);
+      outline-offset: 2px;
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -429,8 +419,8 @@
     .legend-swatch {
       width: 13px;
       height: 13px;
-      border-radius: 4px;
       border: 1px solid #d6e2ee;
+      border-radius: 4px;
       background: #fff;
     }
 
@@ -481,14 +471,10 @@
     .deposit-tile.is-done {
       border-color: var(--red);
       background: var(--red);
-      color: white;
+      color: #fff;
     }
 
-    .deposit-tile.is-done .state { color: rgba(255,255,255,.82); }
-
-    .deposit-tile.is-example {
-      box-shadow: inset 0 0 0 2px rgba(111, 155, 200, .5);
-    }
+    .deposit-tile.is-done .state { color: rgba(255, 255, 255, .82); }
 
     .history-card { margin-top: 20px; }
 
@@ -529,12 +515,13 @@
 
     .history-table {
       width: 100%;
-      min-width: 480px;
+      min-width: 420px;
       border-collapse: collapse;
       text-align: left;
     }
 
-    .history-table th, .history-table td {
+    .history-table th,
+    .history-table td {
       padding: 12px 22px;
       border-bottom: 1px solid #e9f0f6;
       font-size: 12px;
@@ -549,8 +536,14 @@
     }
 
     .history-table td { color: #425b77; }
-    .history-table td:last-child, .history-table th:last-child { text-align: right; }
-    .empty-row td { padding: 23px 22px; color: #8493a6; text-align: center !important; }
+    .history-table td:last-child,
+    .history-table th:last-child { text-align: right; }
+
+    .empty-row td {
+      padding: 23px 22px;
+      color: #8493a6;
+      text-align: center !important;
+    }
 
     .footer {
       padding: 20px 4px 0;
@@ -559,9 +552,6 @@
       line-height: 1.5;
       text-align: center;
     }
-
-    .footer-note { margin-top: 4px; }
-    .hidden-file { display: none; }
 
     .toast {
       position: fixed;
@@ -575,7 +565,7 @@
       background: #35516f;
       color: #fff;
       font-size: 13px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
       opacity: 0;
       pointer-events: none;
       transition: opacity .2s ease, transform .2s ease;
@@ -584,10 +574,8 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (max-width: 680px) {
-      .page { width: min(100% - 24px, 560px); padding-top: 20px; }
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .top-actions { width: 100%; justify-content: flex-start; }
-      .button { padding: 9px 11px; }
+      .page { width: min(calc(100% - 24px), 560px); padding-top: 20px; }
+      .topbar { margin-bottom: 24px; }
       .hero-card { grid-template-columns: 1fr; gap: 18px; }
       .hero-side { grid-template-columns: 1fr 1fr; }
       .summary-grid { gap: 8px; }
@@ -615,6 +603,15 @@
       .summary-card { padding: 12px 10px; }
       .deposit-grid { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
       .custom-form { padding: 11px; }
+      .custom-field { flex-basis: 100%; }
+      .custom-form > .button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -635,29 +632,22 @@
           <div class="brand-caption">Seu desafio, no seu ritmo</div>
         </div>
       </div>
-
-      <div class="top-actions">
-        <button class="button" id="exportButton" type="button">Exportar dados</button>
-        <button class="button" id="importButton" type="button">Importar dados</button>
-        <button class="button danger" id="clearExamplesButton" type="button" hidden>Limpar exemplos</button>
-        <input class="hidden-file" id="importFile" type="file" accept=".json,application/json">
-      </div>
     </header>
 
-    <section class="intro">
+    <section class="intro" aria-labelledby="main-title">
       <p class="eyebrow">Desafio de economia</p>
-      <h1>Um depósito de cada vez.</h1>
-      <p class="intro-copy">Marque cada valor inteiro quando guardar. Você também pode adicionar depósitos personalizados repetidos e ajustar sua meta.</p>
+      <h1 id="main-title">Um depósito de cada vez.</h1>
+      <p class="intro-copy">Marque cada valor inteiro quando guardar. Você também pode adicionar depósitos personalizados repetidos e ajustar sua meta. Os valores do desafio são recalculados para somar exatamente a meta, sem centavos.</p>
     </section>
 
     <section class="hero-card" aria-label="Resumo do cofre">
       <div>
         <div class="saved-label">Você já tem no cofre</div>
-        <div class="saved-amount" id="summarySaved">R$ 0</div>
-        <div class="saved-support" id="savedSupport">soma de todos os depósitos marcados</div>
+        <div class="saved-amount" id="savedAmount">R$ 0</div>
+        <div class="saved-support">soma de todos os depósitos marcados</div>
         <div class="progress-wrap">
           <div class="progress-head">
-            <span id="progressLabel">0% da meta</span>
+            <span id="progressText">0% da meta</span>
             <span id="progressPercent">0%</span>
           </div>
           <div class="progress-track" role="progressbar" aria-label="Progresso da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
@@ -665,90 +655,89 @@
           </div>
         </div>
       </div>
+
       <div class="hero-side">
         <div class="hero-stat">
           <div class="hero-stat-label">Meta do cofre</div>
-          <div class="hero-stat-value" id="goalAmount">R$ 20.100</div>
+          <div class="hero-stat-value" id="goalDisplay">R$ 20.100</div>
           <form class="goal-editor" id="goalForm">
-            <label class="hidden-file" for="goalInput">Nova meta do cofre</label>
-            <input class="goal-input" id="goalInput" type="number" min="2" step="1" inputmode="numeric" aria-label="Nova meta do cofre">
+            <input class="goal-input" id="goalInput" type="number" min="1" step="1" inputmode="numeric" aria-label="Nova meta do cofre">
             <button class="goal-save" type="submit">Alterar</button>
           </form>
-          <div class="hero-stat-note" id="presetCountNote">Os depósitos do desafio se ajustam à meta</div>
+          <div class="hero-stat-note" id="goalNote">200 depósitos inteiros, recalculados para somar a meta</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-label">Falta guardar</div>
-          <div class="hero-stat-value" id="remainingAmount">R$ 20.100</div>
-          <div class="hero-stat-note" id="remainingNote">para alcançar sua meta</div>
+          <div class="hero-stat-value" id="remainingDisplay">R$ 20.100</div>
+          <div class="hero-stat-note">para alcançar sua meta</div>
         </div>
       </div>
     </section>
 
-    <section class="summary-grid" aria-label="Detalhes dos depósitos">
-      <div class="summary-card">
+    <section class="summary-grid" aria-label="Resumo dos depósitos">
+      <article class="summary-card">
         <div class="summary-label">Depósitos marcados</div>
-        <div class="summary-value" id="depositCount">0</div>
-        <div class="summary-note">valores já guardados</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-label">Maior depósito feito</div>
+        <div class="summary-value" id="markedCount">0</div>
+        <div class="summary-note">inclui valores personalizados</div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-label">Maior depósito</div>
         <div class="summary-value" id="largestDeposit">R$ 0</div>
-        <div class="summary-note">entre os valores marcados</div>
-      </div>
-      <div class="summary-card">
+        <div class="summary-note">entre os valores guardados</div>
+      </article>
+      <article class="summary-card">
         <div class="summary-label">Depósitos do desafio pendentes</div>
         <div class="summary-value" id="pendingCount">200</div>
-        <div class="summary-note">na lista do desafio</div>
-      </div>
+        <div class="summary-note">valores ainda disponíveis para marcar</div>
+      </article>
     </section>
 
-    <section class="content-card">
+    <section class="content-card" aria-labelledby="challenge-title">
       <div class="section-heading">
         <div>
-          <h2>Marque seus depósitos</h2>
-          <p>Toque em um valor quando fizer o depósito. Toque novamente para desmarcar.</p>
+          <h2 id="challenge-title">Seu desafio</h2>
+          <p>Toque em um valor para marcar ou desmarcar o depósito.</p>
         </div>
-        <span class="example-badge" id="exampleBadge">● exemplos demonstrativos</span>
       </div>
 
-      <form class="custom-form" id="customDepositForm">
+      <form class="custom-form" id="customForm">
         <div class="custom-field">
-          <label for="customAmount">Adicionar outro valor</label>
-          <input class="custom-input" id="customAmount" type="number" min="1" max="10000000" step="1" inputmode="numeric" placeholder="Ex.: 250" required>
+          <label for="customAmount">Adicionar depósito personalizado</label>
+          <input class="custom-input" id="customAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Digite um valor inteiro em reais">
         </div>
         <button class="button primary" type="submit">Adicionar depósito</button>
-        <div class="custom-hint">Use valores inteiros em reais, sem centavos. Você pode repetir qualquer valor; os depósitos personalizados não alteram o desafio.</div>
+        <div class="custom-hint" id="customHint">Você pode repetir valores. O depósito não pode ultrapassar o valor que falta para a meta.</div>
       </form>
 
       <div class="legend" aria-label="Legenda">
-        <span class="legend-item"><span class="legend-swatch"></span> Pendente</span>
-        <span class="legend-item"><span class="legend-swatch done"></span> Depositado</span>
-        <span class="legend-item">Cada botão representa um depósito</span>
+        <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Disponível</span>
+        <span class="legend-item"><span class="legend-swatch done" aria-hidden="true"></span>Já guardado</span>
       </div>
+
       <div class="grid-wrap">
-        <div class="deposit-grid" id="depositGrid" aria-label="Lista de depósitos"></div>
+        <div class="deposit-grid" id="depositGrid" aria-label="Valores do desafio"></div>
       </div>
     </section>
 
-    <section class="content-card history-card">
+    <section class="content-card history-card" aria-labelledby="history-title">
       <div class="section-heading">
         <div>
-          <h2>Depósitos do mês</h2>
-          <p>Confira os valores marcados no período escolhido.</p>
+          <h2 id="history-title">Depósitos realizados</h2>
+          <p>Veja os depósitos guardados no mês selecionado.</p>
         </div>
       </div>
       <div class="history-toolbar">
-        <label for="monthFilter">Mês:</label>
-        <input class="month-input" type="month" id="monthFilter">
-        <span class="history-count" id="historyCount">0 depósitos neste mês</span>
+        <label for="monthFilter">Mês</label>
+        <input class="month-input" id="monthFilter" type="month">
+        <span class="history-count" id="historyCount">0 depósitos</span>
       </div>
       <div class="table-scroll">
         <table class="history-table">
           <thead>
             <tr>
-              <th>Depósito</th>
-              <th>Data marcada</th>
-              <th>Valor</th>
+              <th scope="col">Data</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Valor</th>
             </tr>
           </thead>
           <tbody id="historyBody"></tbody>
@@ -756,10 +745,7 @@
       </div>
     </section>
 
-    <footer class="footer">
-      <div id="storageStatus">Seus depósitos ficam salvos automaticamente neste navegador.</div>
-      <div class="footer-note">Dados salvos neste navegador. Use Exportar para guardar uma cópia ou levar para outro aparelho.</div>
-    </footer>
+    <footer class="footer">Seus depósitos ficam salvos neste navegador.</footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -768,49 +754,34 @@
     (() => {
       "use strict";
 
-      const STORAGE_KEY = "meu-cofre-desafio-v2";
-      const LEGACY_STORAGE_KEY = "meu-cofre-desafio-v1";
-      const DEFAULT_TARGET_CENTS = 2010000;
-      const MAX_VALUE_CENTS = 1000000000;
+      const STORAGE_KEY = "meu-cofre-state-v3";
+      const DEFAULT_GOAL = 20100;
 
       const elements = {
-        grid: document.getElementById("depositGrid"),
-        goalAmount: document.getElementById("goalAmount"),
+        savedAmount: document.getElementById("savedAmount"),
+        goalDisplay: document.getElementById("goalDisplay"),
         goalInput: document.getElementById("goalInput"),
         goalForm: document.getElementById("goalForm"),
-        progressLabel: document.getElementById("progressLabel"),
+        goalNote: document.getElementById("goalNote"),
+        remainingDisplay: document.getElementById("remainingDisplay"),
+        progressText: document.getElementById("progressText"),
         progressPercent: document.getElementById("progressPercent"),
-        progressBar: document.getElementById("progressBar"),
         progressFill: document.getElementById("progressFill"),
-        remainingAmount: document.getElementById("remainingAmount"),
-        remainingNote: document.getElementById("remainingNote"),
-        depositCount: document.getElementById("depositCount"),
-        summarySaved: document.getElementById("summarySaved"),
+        progressBar: document.getElementById("progressBar"),
+        markedCount: document.getElementById("markedCount"),
         largestDeposit: document.getElementById("largestDeposit"),
         pendingCount: document.getElementById("pendingCount"),
-        presetCountNote: document.getElementById("presetCountNote"),
+        depositGrid: document.getElementById("depositGrid"),
+        customForm: document.getElementById("customForm"),
+        customAmount: document.getElementById("customAmount"),
+        customHint: document.getElementById("customHint"),
+        monthFilter: document.getElementById("monthFilter"),
         historyBody: document.getElementById("historyBody"),
         historyCount: document.getElementById("historyCount"),
-        monthFilter: document.getElementById("monthFilter"),
-        clearExamplesButton: document.getElementById("clearExamplesButton"),
-        exampleBadge: document.getElementById("exampleBadge"),
-        exportButton: document.getElementById("exportButton"),
-        importButton: document.getElementById("importButton"),
-        importFile: document.getElementById("importFile"),
-        customDepositForm: document.getElementById("customDepositForm"),
-        customAmount: document.getElementById("customAmount"),
-        toast: document.getElementById("toast"),
-        storageStatus: document.getElementById("storageStatus")
+        toast: document.getElementById("toast")
       };
 
-      const money = new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0
-      });
-
-      function localDateString(date) {
+      function localDateString(date = new Date()) {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
         const day = String(date.getDate()).padStart(2, "0");
@@ -818,536 +789,393 @@
       }
 
       function currentMonthString() {
-        return localDateString(new Date()).slice(0, 7);
+        return localDateString().slice(0, 7);
       }
 
-      function formatDate(isoDate) {
-        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "—";
-        const [year, month, day] = isoDate.split("-").map(Number);
-        return new Intl.DateTimeFormat("pt-BR").format(new Date(year, month - 1, day));
+      function isPositiveInteger(value) {
+        return Number.isSafeInteger(value) && value > 0;
       }
 
-      function countPresetDeposits(targetCents) {
-        const targetDollars = Math.floor(targetCents / 100);
-        return Math.max(2, Math.floor(Math.sqrt(2 * targetDollars)));
+      function normalizeState(raw) {
+        const goal = Number(raw && raw.goal);
+        const transactions = Array.isArray(raw && raw.transactions)
+          ? raw.transactions
+              .filter(item =>
+                item &&
+                typeof item.id === "string" &&
+                isPositiveInteger(Number(item.amount)) &&
+                (item.type === "challenge" || item.type === "custom")
+              )
+              .map(item => ({
+                id: item.id,
+                amount: Number(item.amount),
+                type: item.type,
+                date: typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date)
+                  ? item.date
+                  : localDateString(),
+                slot: Number.isInteger(Number(item.slot)) && Number(item.slot) >= 0
+                  ? Number(item.slot)
+                  : null
+              }))
+          : [];
+
+        return {
+          goal: isPositiveInteger(goal) ? goal : DEFAULT_GOAL,
+          transactions
+        };
       }
 
-      function createDefaultRecords(count = countPresetDeposits(DEFAULT_TARGET_CENTS)) {
-        return Array.from({ length: count }, (_, index) => ({
-          id: `preset-${index + 1}`,
-          valueCents: (index + 1) * 100,
-          depositedAt: null,
-          example: false,
-          custom: false
-        }));
-      }
-
-      function scalePresetDeposits(targetCents) {
-        const count = countPresetDeposits(targetCents);
-        const targetDollars = Math.round(targetCents / 100);
-        const toRemove = new Set();
-
-        state.records.forEach((record) => {
-          if (record.custom) return;
-
-          const match = /^preset-(\d+)$/.exec(record.id);
-          const index = match ? Number(match[1]) : 0;
-
-          if (!index) {
-            toRemove.add(record);
-            return;
-          }
-
-          if (index > count) {
-            if (record.depositedAt) {
-              record.id = `custom-preserved-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-              record.custom = true;
-            } else {
-              toRemove.add(record);
-            }
-          }
-        });
-
-        state.records = state.records.filter((record) => !toRemove.has(record));
-
-        const existingPresets = new Set(
-          state.records
-            .filter((record) => !record.custom)
-            .map((record) => record.id)
-        );
-
-        for (let index = 1; index <= count; index += 1) {
-          const id = `preset-${index}`;
-          if (!existingPresets.has(id)) {
-            state.records.push({
-              id,
-              valueCents: index * 100,
-              depositedAt: null,
-              example: false,
-              custom: false
-            });
-          }
-        }
-
-        const presets = state.records
-          .filter((record) => !record.custom)
-          .map((record) => {
-            const match = /^preset-(\d+)$/.exec(record.id);
-            return { record, index: match ? Number(match[1]) : 0 };
-          })
-          .filter((item) => item.index >= 1 && item.index <= count)
-          .sort((a, b) => a.index - b.index);
-
-        if (targetCents === DEFAULT_TARGET_CENTS) {
-          presets.forEach(({ record, index }) => {
-            record.valueCents = index * 100;
-          });
-          return;
-        }
-
-        const weightTotal = count * (count + 1) / 2;
-        const minimumDollars = count;
-        const distributableDollars = Math.max(0, targetDollars - minimumDollars);
-
-        const allocations = presets.map((item) => {
-          const exactShare = distributableDollars * item.index / weightTotal;
-          const wholeShare = Math.floor(exactShare);
-          return {
-            ...item,
-            dollars: 1 + wholeShare,
-            remainder: exactShare - wholeShare
-          };
-        });
-
-        let dollarsLeft = targetDollars - allocations.reduce((sum, item) => sum + item.dollars, 0);
-        allocations
-          .sort((a, b) => b.remainder - a.remainder || a.index - b.index)
-          .forEach((item) => {
-            if (dollarsLeft > 0) {
-              item.dollars += 1;
-              dollarsLeft -= 1;
-            }
-          });
-
-        allocations.forEach(({ record, dollars }) => {
-          record.valueCents = dollars * 100;
-        });
-      }
-
-      function createSampleState() {
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth();
-        const today = now.getDate();
-        const sampleValues = [5, 12, 25, 50, 100];
-        const sampleOffsets = [0, 1, 3, 5, 7];
-        const records = createDefaultRecords();
-
-        sampleValues.forEach((value, index) => {
-          const day = Math.max(1, today - sampleOffsets[index]);
-          const date = new Date(year, month, day);
-          records[value - 1] = {
-            id: `preset-${value}`,
-            valueCents: value * 100,
-            depositedAt: localDateString(date),
-            example: true,
-            custom: false
-          };
-        });
-
-        return { version: 2, targetCents: DEFAULT_TARGET_CENTS, records };
-      }
-
-      function validateDate(date) {
-        if (date === null || date === "") return null;
-        if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-          throw new Error("Uma data do arquivo está inválida.");
-        }
-        const parsed = new Date(`${date}T00:00:00`);
-        if (Number.isNaN(parsed.getTime()) || localDateString(parsed) !== date) {
-          throw new Error("Uma data do arquivo está inválida.");
-        }
-        return date;
-      }
-
-      function validateState(data) {
-        if (!data || !Array.isArray(data.records)) {
-          throw new Error("O arquivo não contém uma lista de depósitos válida.");
-        }
-
-        const records = [];
-        const seen = new Set();
-
-        data.records.forEach((item) => {
-          if (!item || typeof item !== "object") {
-            throw new Error("Um depósito do arquivo está inválido.");
-          }
-
-          const isLegacy = Number.isInteger(item.value) && item.value >= 1 && item.value <= MAX_VALUE_CENTS / 100;
-          const rawValueCents = Number.isInteger(item.valueCents)
-            ? item.valueCents
-            : (isLegacy ? item.value * 100 : NaN);
-
-          if (!Number.isInteger(rawValueCents) || rawValueCents < 1 || rawValueCents > MAX_VALUE_CENTS) {
-            throw new Error("Um valor de depósito do arquivo está inválido.");
-          }
-
-          const valueCents = Math.max(100, Math.round(rawValueCents / 100) * 100);
-          const custom = typeof item.custom === "boolean" ? item.custom : !isLegacy;
-          const id = typeof item.id === "string" && item.id
-            ? item.id
-            : (custom ? `custom-import-${records.length}-${valueCents}` : `preset-${item.value}`);
-
-          if (seen.has(id)) {
-            throw new Error("O arquivo contém identificadores de depósito repetidos.");
-          }
-          seen.add(id);
-
-          records.push({
-            id,
-            valueCents,
-            depositedAt: validateDate(item.depositedAt),
-            example: item.example === true,
-            custom
-          });
-        });
-
-        let targetCents = Number.isInteger(data.targetCents) ? data.targetCents : null;
-        if (targetCents === null && Number.isFinite(Number(data.target))) {
-          targetCents = Math.round(Number(data.target) * 100);
-        }
-
-        if (!Number.isInteger(targetCents) || targetCents < 1 || targetCents > MAX_VALUE_CENTS) {
-          targetCents = DEFAULT_TARGET_CENTS;
-        } else {
-          targetCents = Math.max(200, Math.round(targetCents / 100) * 100);
-        }
-
-        const requiredPresetCount = countPresetDeposits(targetCents);
-        const existingPresetIds = new Set(
-          records.filter((record) => !record.custom).map((record) => record.id)
-        );
-
-        for (let index = 1; index <= requiredPresetCount; index += 1) {
-          const id = `preset-${index}`;
-          if (!existingPresetIds.has(id)) {
-            records.push({
-              id,
-              valueCents: index * 100,
-              depositedAt: null,
-              example: false,
-              custom: false
-            });
-          }
-        }
-
-        return { version: 2, targetCents, records };
-      }
-
-      function readSavedState() {
+      function loadState() {
         try {
-          let raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) raw = localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (!raw) return { state: createSampleState(), isNew: true };
-          return { state: validateState(JSON.parse(raw)), isNew: false };
-        } catch (error) {
-          return { state: createSampleState(), isNew: true, storageUnavailable: true };
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return { goal: DEFAULT_GOAL, transactions: [] };
+          return normalizeState(JSON.parse(saved));
+        } catch {
+          return { goal: DEFAULT_GOAL, transactions: [] };
         }
       }
 
-      const loaded = readSavedState();
-      let state = loaded.state;
+      let state = loadState();
       let toastTimer = null;
 
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          elements.storageStatus.textContent = "Seus depósitos ficam salvos automaticamente neste navegador.";
           return true;
-        } catch (error) {
-          elements.storageStatus.textContent = "Não foi possível salvar neste navegador. Exporte os dados para guardar uma cópia.";
+        } catch {
+          showToast("Não foi possível salvar neste navegador.");
           return false;
         }
+      }
+
+      function money(value) {
+        return new Intl.NumberFormat("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+          maximumFractionDigits: 0,
+          minimumFractionDigits: 0
+        }).format(value);
+      }
+
+      function totalSaved() {
+        return state.transactions.reduce((sum, item) => sum + item.amount, 0);
+      }
+
+      function challengeTransactions() {
+        return state.transactions
+          .filter(item => item.type === "challenge")
+          .sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+      }
+
+      function customTransactions() {
+        return state.transactions.filter(item => item.type === "custom");
+      }
+
+      function integerSquareRoot(value) {
+        return Math.floor(Math.sqrt(value));
+      }
+
+      function distributeIntegers(total, count) {
+        if (count <= 0) return [];
+        if (total < count) return [];
+
+        const weightsTotal = count * (count + 1) / 2;
+        const extra = total - count;
+        const result = [];
+        let allocated = 0;
+
+        for (let index = 1; index <= count; index += 1) {
+          const share = Math.floor(extra * index / weightsTotal);
+          result.push(1 + share);
+          allocated += share;
+        }
+
+        let remainder = extra - allocated;
+        for (let index = count - 1; remainder > 0 && index >= 0; index -= 1) {
+          result[index] += 1;
+          remainder -= 1;
+        }
+
+        return result;
+      }
+
+      function buildSchedule() {
+        const savedChallenge = challengeTransactions();
+        const challengeCount = savedChallenge.length;
+        const savedTotal = totalSaved();
+        const remaining = Math.max(0, state.goal - savedTotal);
+
+        const targetCount = Math.max(1, integerSquareRoot(state.goal * 2));
+        const feasibleCount = challengeCount + remaining;
+        const count = Math.max(
+          challengeCount,
+          Math.min(targetCount, feasibleCount)
+        );
+
+        const slots = Array(count).fill(null);
+        savedChallenge.forEach((transaction, index) => {
+          transaction.slot = index;
+          slots[index] = transaction;
+        });
+
+        const openSlots = count - challengeCount;
+        const availableForChallenge = Math.max(
+          0,
+          state.goal - customTransactions().reduce((sum, item) => sum + item.amount, 0) -
+            savedChallenge.reduce((sum, item) => sum + item.amount, 0)
+        );
+
+        const values = distributeIntegers(availableForChallenge, openSlots);
+        let valueIndex = 0;
+
+        for (let index = 0; index < slots.length; index += 1) {
+          if (slots[index] === null) {
+            slots[index] = {
+              slot: index,
+              amount: values[valueIndex] || 1,
+              transaction: null
+            };
+            valueIndex += 1;
+          } else {
+            slots[index] = {
+              slot: index,
+              amount: slots[index].amount,
+              transaction: slots[index]
+            };
+          }
+        }
+
+        return slots;
       }
 
       function showToast(message) {
         elements.toast.textContent = message;
         elements.toast.classList.add("show");
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => elements.toast.classList.remove("show"), 2600);
+        toastTimer = window.setTimeout(() => {
+          elements.toast.classList.remove("show");
+        }, 2600);
       }
 
-      function getDepositedRecords() {
-        return state.records.filter((record) => Boolean(record.depositedAt));
-      }
-
-      function renderGrid() {
-        const fragment = document.createDocumentFragment();
-        const sortedRecords = [...state.records].sort((a, b) =>
-          a.valueCents - b.valueCents ||
-          Number(a.custom) - Number(b.custom) ||
-          a.id.localeCompare(b.id)
+      function renderSummary(schedule) {
+        const saved = totalSaved();
+        const remaining = Math.max(0, state.goal - saved);
+        const percent = state.goal > 0
+          ? Math.min(100, Math.floor(saved / state.goal * 100))
+          : 0;
+        const deposits = state.transactions.length;
+        const largest = state.transactions.reduce(
+          (max, item) => Math.max(max, item.amount),
+          0
         );
 
-        sortedRecords.forEach((record) => {
-          const button = document.createElement("button");
-          const isDone = Boolean(record.depositedAt);
-          const formattedAmount = money.format(record.valueCents / 100);
+        elements.savedAmount.textContent = money(saved);
+        elements.goalDisplay.textContent = money(state.goal);
+        elements.goalInput.value = String(state.goal);
+        elements.remainingDisplay.textContent = money(remaining);
+        elements.progressText.textContent = `${percent}% da meta`;
+        elements.progressPercent.textContent = `${percent}%`;
+        elements.progressFill.style.width = `${percent}%`;
+        elements.progressBar.setAttribute("aria-valuenow", String(percent));
+        elements.markedCount.textContent = String(deposits);
+        elements.largestDeposit.textContent = money(largest);
+        elements.pendingCount.textContent = String(
+          schedule.filter(item => !item.transaction).length
+        );
+        elements.goalNote.textContent =
+          `${schedule.length} depósitos inteiros, recalculados para somar a meta`;
+        elements.customHint.textContent = remaining > 0
+          ? `Você pode repetir valores. Ainda cabem ${money(remaining)} até alcançar a meta.`
+          : "Meta alcançada. Altere a meta para continuar adicionando depósitos.";
+      }
 
+      function renderGrid(schedule) {
+        const fragment = document.createDocumentFragment();
+
+        schedule.forEach(item => {
+          const button = document.createElement("button");
           button.type = "button";
-          button.className = `deposit-tile${isDone ? " is-done" : ""}${record.example ? " is-example" : ""}`;
-          button.setAttribute("aria-pressed", String(isDone));
+          button.className = "deposit-tile";
+          button.dataset.slot = String(item.slot);
+          button.setAttribute(
+            "aria-pressed",
+            item.transaction ? "true" : "false"
+          );
           button.setAttribute(
             "aria-label",
-            isDone
-              ? `${formattedAmount} depositados em ${formatDate(record.depositedAt)}. Toque para desmarcar.`
-              : `${formattedAmount} pendente. Toque para marcar como depositado.`
+            `${money(item.amount)}${item.transaction ? ", depósito marcado. Toque para desmarcar." : ", disponível. Toque para marcar."}`
           );
+
+          if (item.transaction) button.classList.add("is-done");
 
           const amount = document.createElement("span");
           amount.className = "amount";
-          amount.textContent = formattedAmount;
+          amount.textContent = money(item.amount);
 
           const status = document.createElement("span");
           status.className = "state";
-          status.textContent = isDone ? "depositado" : (record.custom ? "personalizado" : "pendente");
+          status.textContent = item.transaction ? "guardado" : "marcar";
 
           button.append(amount, status);
-          button.addEventListener("click", () => toggleDeposit(record.id));
           fragment.appendChild(button);
         });
 
-        elements.grid.replaceChildren(fragment);
+        elements.depositGrid.replaceChildren(fragment);
       }
 
-      function renderSummary() {
-        const deposited = getDepositedRecords();
-        const totalCents = deposited.reduce((sum, record) => sum + record.valueCents, 0);
-        const count = deposited.length;
-        const remainingCents = Math.max(0, state.targetCents - totalCents);
-        const percent = state.targetCents > 0
-          ? Math.min(100, (totalCents / state.targetCents) * 100)
-          : 0;
-        const largest = deposited.reduce((max, record) => Math.max(max, record.valueCents), 0);
-        const pendingCount = state.records.filter((record) => !record.custom && !record.depositedAt).length;
-        const presetCount = state.records.filter((record) => !record.custom).length;
-
-        elements.summarySaved.textContent = money.format(totalCents / 100);
-        elements.goalAmount.textContent = money.format(state.targetCents / 100);
-        elements.goalInput.value = String(Math.round(state.targetCents / 100));
-        elements.progressLabel.textContent = `${percent.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}% da meta`;
-        elements.progressPercent.textContent = `${percent.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
-        elements.progressFill.style.width = `${percent}%`;
-        elements.progressBar.setAttribute("aria-valuenow", String(Math.round(percent)));
-        elements.remainingAmount.textContent = money.format(remainingCents / 100);
-        elements.remainingNote.textContent = totalCents >= state.targetCents
-          ? "meta alcançada!"
-          : "para alcançar sua meta";
-        elements.depositCount.textContent = String(count);
-        elements.largestDeposit.textContent = money.format(largest / 100);
-        elements.pendingCount.textContent = String(pendingCount);
-        elements.presetCountNote.textContent = `${presetCount} depósitos inteiros, recalculados para somar a meta`;
-
-        const hasExamples = state.records.some((record) => record.example);
-        elements.clearExamplesButton.hidden = !hasExamples;
-        elements.exampleBadge.hidden = !hasExamples;
+      function formatDate(dateString) {
+        const parts = dateString.split("-").map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return dateString;
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        return new Intl.DateTimeFormat("pt-BR").format(date);
       }
 
       function renderHistory() {
-        const month = elements.monthFilter.value || currentMonthString();
-        const filtered = getDepositedRecords()
-          .filter((record) => record.depositedAt.startsWith(month))
-          .sort((a, b) => b.depositedAt.localeCompare(a.depositedAt) || b.valueCents - a.valueCents);
+        const selectedMonth = elements.monthFilter.value || currentMonthString();
+        const rows = state.transactions
+          .filter(item => item.date.slice(0, 7) === selectedMonth)
+          .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
-        elements.historyCount.textContent = `${filtered.length} ${filtered.length === 1 ? "depósito" : "depósitos"} neste mês`;
+        elements.historyCount.textContent =
+          `${rows.length} ${rows.length === 1 ? "depósito" : "depósitos"}`;
 
-        if (filtered.length === 0) {
+        if (!rows.length) {
           const row = document.createElement("tr");
           row.className = "empty-row";
           const cell = document.createElement("td");
           cell.colSpan = 3;
-          cell.textContent = "Nenhum depósito marcado neste mês.";
+          cell.textContent = "Nenhum depósito neste mês.";
           row.appendChild(cell);
           elements.historyBody.replaceChildren(row);
           return;
         }
 
         const fragment = document.createDocumentFragment();
-        filtered.forEach((record) => {
+
+        rows.forEach(item => {
           const row = document.createElement("tr");
-          const depositCell = document.createElement("td");
           const dateCell = document.createElement("td");
-          const valueCell = document.createElement("td");
+          const typeCell = document.createElement("td");
+          const amountCell = document.createElement("td");
 
-          const presetMatch = /^preset-(\d+)$/.exec(record.id);
-          depositCell.textContent = record.custom
-            ? "Depósito personalizado"
-            : `Desafio #${presetMatch ? presetMatch[1] : ""}`;
-          dateCell.textContent = formatDate(record.depositedAt);
-          valueCell.textContent = money.format(record.valueCents / 100);
-          valueCell.style.fontWeight = "700";
+          dateCell.textContent = formatDate(item.date);
+          typeCell.textContent = item.type === "custom" ? "Personalizado" : "Desafio";
+          amountCell.textContent = money(item.amount);
 
-          row.append(depositCell, dateCell, valueCell);
+          row.append(dateCell, typeCell, amountCell);
           fragment.appendChild(row);
         });
+
         elements.historyBody.replaceChildren(fragment);
       }
 
       function render() {
-        renderGrid();
-        renderSummary();
+        const schedule = buildSchedule();
+        renderSummary(schedule);
+        renderGrid(schedule);
         renderHistory();
       }
 
-      function toggleDeposit(id) {
-        const record = state.records.find((item) => item.id === id);
-        if (!record) return;
-
-        if (record.depositedAt) {
-          record.depositedAt = null;
-          record.example = false;
-          showToast(`Depósito de ${money.format(record.valueCents / 100)} desmarcado.`);
-        } else {
-          record.depositedAt = localDateString(new Date());
-          record.example = false;
-          elements.monthFilter.value = currentMonthString();
-          showToast(`Depósito de ${money.format(record.valueCents / 100)} marcado.`);
+      function makeId() {
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          return window.crypto.randomUUID();
         }
-
-        saveState();
-        render();
+        return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
       }
 
-      function clearExamples() {
-        const exampleRecords = state.records.filter((record) => record.example);
-        if (exampleRecords.length === 0) return;
+      function addTransaction(type, amount, slot = null) {
+        state.transactions.push({
+          id: makeId(),
+          amount,
+          type,
+          date: localDateString(),
+          slot
+        });
+      }
 
-        const confirmed = window.confirm("Remover os depósitos demonstrativos? Isso desmarca somente os exemplos e mantém os seus depósitos.");
-        if (!confirmed) return;
+      elements.goalForm.addEventListener("submit", event => {
+        event.preventDefault();
 
-        state.records.forEach((record) => {
-          if (record.example) {
-            record.depositedAt = null;
-            record.example = false;
-          }
+        const newGoal = Number(elements.goalInput.value);
+        if (!isPositiveInteger(newGoal)) {
+          showToast("Digite uma meta inteira maior que zero.");
+          return;
+        }
+
+        const saved = totalSaved();
+        if (newGoal < saved) {
+          showToast(`A meta precisa ser igual ou maior que o total guardado (${money(saved)}).`);
+          return;
+        }
+
+        state.goal = newGoal;
+
+        const marked = challengeTransactions();
+        marked.forEach((item, index) => {
+          item.slot = index;
         });
 
         saveState();
         render();
-        showToast("Exemplos removidos. Seu cofre está pronto.");
-      }
+        showToast("Meta alterada. Seus depósitos marcados foram preservados.");
+      });
 
-      function addCustomDeposit(event) {
+      elements.customForm.addEventListener("submit", event => {
         event.preventDefault();
 
         const amount = Number(elements.customAmount.value);
-
-        if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount < 1 || amount > MAX_VALUE_CENTS / 100) {
-          showToast("Digite um valor inteiro entre R$ 1 e R$ 10.000.000, sem centavos.");
+        if (!isPositiveInteger(amount)) {
+          showToast("Digite um valor inteiro em reais.");
           return;
         }
 
-        const valueCents = amount * 100;
-        const id = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-        state.records.push({
-          id,
-          valueCents,
-          depositedAt: null,
-          example: false,
-          custom: true
-        });
+        const remaining = state.goal - totalSaved();
+        if (amount > remaining) {
+          showToast(`Esse depósito ultrapassa o que falta guardar (${money(Math.max(0, remaining))}).`);
+          return;
+        }
 
+        addTransaction("custom", amount);
         elements.customAmount.value = "";
         saveState();
         render();
-        showToast(`Valor de ${money.format(amount)} adicionado à lista.`);
-      }
+        showToast(`${money(amount)} adicionado ao cofre.`);
+      });
 
-      function updateGoal(event) {
-        event.preventDefault();
+      elements.depositGrid.addEventListener("click", event => {
+        const button = event.target.closest(".deposit-tile");
+        if (!button) return;
 
-        const amount = Number(elements.goalInput.value);
+        const slot = Number(button.dataset.slot);
+        const schedule = buildSchedule();
+        const selected = schedule.find(item => item.slot === slot);
+        if (!selected) return;
 
-        if (!Number.isFinite(amount) || !Number.isInteger(amount) || amount < 2 || amount > MAX_VALUE_CENTS / 100) {
-          showToast("Digite uma meta em reais inteiros, entre R$ 2 e R$ 10.000.000.");
-          elements.goalInput.value = String(Math.round(state.targetCents / 100));
+        if (selected.transaction) {
+          state.transactions = state.transactions.filter(
+            item => item.id !== selected.transaction.id
+          );
+          saveState();
+          render();
+          showToast(`${money(selected.amount)} desmarcado.`);
           return;
         }
 
-        const targetCents = amount * 100;
-        state.targetCents = targetCents;
-        scalePresetDeposits(targetCents);
+        const remaining = state.goal - totalSaved();
+        if (selected.amount > remaining) {
+          showToast("Esse valor ultrapassaria a meta.");
+          return;
+        }
+
+        addTransaction("challenge", selected.amount, slot);
         saveState();
         render();
-        showToast(`Meta atualizada para ${money.format(amount)}.`);
-      }
+        showToast(`${money(selected.amount)} marcado como guardado.`);
+      });
 
-      function exportData() {
-        const payload = {
-          app: "Meu Cofre",
-          version: 2,
-          exportedAt: new Date().toISOString(),
-          targetCents: state.targetCents,
-          records: state.records.map((record) => ({
-            id: record.id,
-            valueCents: record.valueCents,
-            depositedAt: record.depositedAt,
-            example: record.example,
-            custom: record.custom
-          }))
-        };
-
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `meu-cofre-${localDateString(new Date())}.json`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        showToast("Cópia dos dados exportada.");
-      }
-
-      async function importData(file) {
-        if (!file) return;
-
-        try {
-          const text = await file.text();
-          const parsed = JSON.parse(text);
-          const imported = validateState(parsed);
-          const confirmed = window.confirm("Importar este arquivo vai substituir os depósitos e a meta salvos neste navegador. Deseja continuar?");
-          if (!confirmed) return;
-
-          state = imported;
-          scalePresetDeposits(state.targetCents);
-          elements.monthFilter.value = currentMonthString();
-          saveState();
-          render();
-          showToast("Dados importados.");
-        } catch (error) {
-          showToast(error.message || "Não foi possível importar esse arquivo.");
-        } finally {
-          elements.importFile.value = "";
-        }
-      }
-
-      elements.clearExamplesButton.addEventListener("click", clearExamples);
-      elements.exportButton.addEventListener("click", exportData);
-      elements.importButton.addEventListener("click", () => elements.importFile.click());
-      elements.importFile.addEventListener("change", (event) => importData(event.target.files[0]));
       elements.monthFilter.addEventListener("change", renderHistory);
-      elements.customDepositForm.addEventListener("submit", addCustomDeposit);
-      elements.goalForm.addEventListener("submit", updateGoal);
 
       elements.monthFilter.value = currentMonthString();
-
-      if (loaded.storageUnavailable) {
-        elements.storageStatus.textContent = "O armazenamento do navegador não está disponível. Exporte os dados para guardar uma cópia.";
-      }
-
-      scalePresetDeposits(state.targetCents);
-      saveState();
       render();
     })();
   </script>
